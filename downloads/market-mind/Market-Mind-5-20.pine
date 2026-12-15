@@ -1,0 +1,10 @@
+//@version=6
+indicator("Market Mind 5/20 reference", overlay = true)
+float fast = ta.sma(close, 5)
+float slow = ta.sma(close, 20)
+bool ready = barstate.isconfirmed and not na(slow)
+bool above = fast > slow
+plot(barstate.isconfirmed ? fast : na, title = "5-bar average", color = color.teal, linewidth = 2)
+plot(ready ? slow : na, title = "20-bar average", color = color.orange, linewidth = 2)
+plotshape(ready and above and not above[1], title = "5 above 20", style = shape.triangleup, location = location.belowbar, color = color.teal, size = size.tiny)
+plotshape(ready and not above and above[1], title = "5 at or below 20", style = shape.triangledown, location = location.abovebar, color = color.orange, size = size.tiny)
